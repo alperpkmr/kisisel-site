@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alper | Kişisel Web Sitesi</title>
+    <!-- Özel Yazı Tipleri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- En Üstte Kaydırma İlerleme Çubuğu -->
+    <div id="scroll-progress"></div>
+
+    <!-- Üst Sabit Menü (Sekmeler) -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#anasayfa" class="logo">ALPER<span>.</span></a>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#anasayfa" class="active">Ana Sayfa</a></li>
+                    <li><a href="#hakkimda">Hakkımda</a></li>
+                    <li><a href="#calismalar">Odak</a></li>
+                    <li><a href="#projeler">Projeler</a></li>
+                    <li><a href="#iletisim">İletişim</a></li>
+                </ul>
+                <button id="theme-toggle" class="theme-btn" aria-label="Temayı değiştir" title="Tema Değiştir">
+                    ◐
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Giriş Bölümü (Hero) -->
+    <header id="anasayfa" class="hero">
+        <div class="hero-content">
+            <span class="badge">Yazılım Geliştirici</span>
+            <h1>Merhaba, ben Alper.</h1>
+            <p class="hero-text">
+                Sade, işlevsel ve performanslı yazılımlar geliştiriyorum. Linux sistemleri, 
+                web teknolojileri ve açık kaynak dünyası üzerine çalışıyorum.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projeler" class="btn btn-primary">Projelerimi Gör</a>
+                <a href="#iletisim" class="btn btn-secondary">İletişime Geç</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80" alt="Kodlama ekranı">
+        </div>
+    </header>
+
+    <!-- Hakkımda Bölümü -->
+    <section id="hakkimda" class="section pattern-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">01 / HAKKIMDA</span>
+                <h2>Kısaca Ben</h2>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Çalışma masası">
+                </div>
+                <div class="about-text">
+                    <p>
+                        Günlük iş akışımda terminal tabanlı araçları, Linux ortamlarını ve modern 
+                        yazılım geliştirme pratiklerini tercih ediyorum. Karmaşık problemleri 
+                        basit ve sürdürülebilir çözümlere dönüştürmeyi seviyorum.
+                    </p>
+                    <p>
+                        Bu web sitesi, kendimi tanıtmak, üzerinde çalıştığım teknolojileri paylaşmak 
+                        ve GitHub üzerindeki projelerime tek bir noktadan ulaşılmasını sağlamak için hazırlandı.
+                    </p>
+
+                    <div class="stats">
+                        <div class="stat-item">
+                            <strong>HTML / CSS</strong>
+                            <span>Arayüz Tasarımı</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>Linux</strong>
+                            <span>Sistem & Terminal</span>
+                        </div>
+                        <div class="stat-item">
+                            <strong>Git & GitHub</strong>
+                            <span>Sürüm Kontrolü</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Odak Alanları Bölümü -->
+    <section id="calismalar" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">02 / ODAK ALANLARI</span>
+                <h2>Nelerle İlgileniyorum?</h2>
+            </div>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=700&q=80" alt="Web geliştirme">
+                    </div>
+                    <div class="card-body">
+                        <h3>Web Geliştirme</h3>
+                        <p>Modern, hızlı açılan ve her ekrana uyumlu (responsive) sade web arayüzleri ve servisler.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=700&q=80" alt="Linux terminal">
+                    </div>
+                    <div class="card-body">
+                        <h3>Linux & Otomasyon</h3>
+                        <p>Ubuntu ve terminal tabanlı geliştirme ortamları, betikler ve verimli iş akışları.</p>
+                    </div>
+                </article>
+
+                <article class="card">
+                    <div class="card-img">
+                        <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=700&q=80" alt="Git ve açık kaynak">
+                    </div>
+                    <div class="card-body">
+                        <h3>Açık Kaynak & Git</h3>
+                        <p>Projelerin düzenli sürüm takibi, temiz kod yapısı ve GitHub üzerinde paylaşımı.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yeni: Projeler Bölümü -->
+    <section id="projeler" class="section pattern-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">03 / PROJELER</span>
+                <h2>Seçilmiş Çalışmalar</h2>
+            </div>
+
+            <div class="projects-list">
+                <article class="project-row">
+                    <div class="project-info">
+                        <h3>Kişisel Tanıtım Sitesi</h3>
+                        <p>Siyah-beyaz estetikte, koyu/açık tema destekli ve tamamen responsive kişisel web sitesi.</p>
+                        <div class="tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/alperpkmr" target="_blank" class="project-link">GitHub'da Gör →</a>
+                </article>
+
+                <article class="project-row">
+                    <div class="project-info">
+                        <h3>Yeni Proje #2</h3>
+                        <p>Buraya ileride GitHub'a yükleyeceğin ikinci projenin kısa bir açıklamasını ekleyebilirsin.</p>
+                        <div class="tags">
+                            <span>Linux</span>
+                            <span>Git</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/alperpkmr" target="_blank" class="project-link">GitHub'da Gör →</a>
+                </article>
+
+                <article class="project-row">
+                    <div class="project-info">
+                        <h3>Yeni Proje #3</h3>
+                        <p>Üzerinde çalıştığın bir araç, otomasyon betiği veya web uygulamasını burada sergileyebilirsin.</p>
+                        <div class="tags">
+                            <span>Terminal</span>
+                            <span>Otomasyon</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/alperpkmr" target="_blank" class="project-link">GitHub'da Gör →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+<!-- Yeni: GitHub Profil Kartı -->
+    <section id="github" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">03.5 / GITHUB</span>
+                <h2>GitHub Profilim</h2>
+            </div>
+
+            <div class="gh-card" id="gh-card">
+                <img id="gh-avatar" src="https://github.com/ghost.png" alt="GitHub Profil Fotoğrafı" class="gh-avatar">
+                <div class="gh-info">
+                    <div class="gh-top">
+                        <div>
+                            <h3 id="gh-name">Yükleniyor...</h3>
+                            <span id="gh-username" class="gh-user">@kullanici</span>
+                        </div>
+                        <a id="gh-profile-link" href="https://github.com/alperpkmr" target="_blank" class="project-link">
+                            Takip Et →
+                        </a>
+                    </div>
+                    <p id="gh-bio" class="gh-bio">GitHub profil bilgileri alınıyor...</p>
+
+                    <div class="gh-stats">
+                        <div class="gh-stat">
+                            <strong id="gh-repos">-</strong>
+                            <span>Repo</span>
+                        </div>
+                        <div class="gh-stat">
+                            <strong id="gh-followers">-</strong>
+                            <span>Takipçi</span>
+                        </div>
+                        <div class="gh-stat">
+                            <strong id="gh-following">-</strong>
+                            <span>Takip</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Alt Kısım / İletişim -->
+    <footer id="iletisim" class="footer pattern-dark">
+        <div class="container">
+            <span class="section-tag light">04 / İLETİŞİM</span>
+            <h2>Birlikte Çalışalım</h2>
+            <p class="footer-desc">
+                Projelerim, soruların veya sadece merhaba demek için bana aşağıdaki bağlantılardan ulaşabilirsin.
+            </p>
+
+            <div class="contact-links">
+                <a href="https://github.com/alperpkmr" target="_blank" class="contact-btn">
+                    GitHub Profilim →
+                </a>
+                <a href="mailto:pekdemiralper511@gmail.com" class="contact-btn outline">
+                    E-posta Gönder
+                </a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Alper. Tüm hakları saklıdır.</p>
+                <a href="#anasayfa" class="back-to-top">Yukarı Çık ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hafif Etkileşim Betiği (Tema Değiştirme, Aktif Sekme & Kaydırma Çubuğu) -->
+    <script>
+        // 1. Koyu / Açık Tema
+        const themeToggle = document.getElementById('theme-toggle');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark');
+        }
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 2. Kaydırma İlerleme Çubuğu ve Aktif Sekme
+        const progressBar = document.getElementById('scroll-progress');
+        const sections = document.querySelectorAll('header[id], section[id], footer[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            progressBar.style.width = (scrollTop / docHeight) * 100 + '%';
+
+            let current = '';
+            sections.forEach(sec => {
+                if (scrollTop >= sec.offsetTop - 160) {
+                    current = sec.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+        });
+        // 3. Canlı GitHub Profil Kartı
+        const githubUsername = 'alperpkmr';
+
+        fetch(`https://api.github.com/users/${githubUsername}`)
+            .then(res => {
+                if (!res.ok) throw new Error('Kullanıcı bulunamadı');
+                return res.json();
+            })
+            .then(data => {
+                document.getElementById('gh-avatar').src = data.avatar_url;
+                document.getElementById('gh-name').textContent = data.name || data.login;
+                document.getElementById('gh-username').textContent = '@' + data.login;
+                document.getElementById('gh-bio').textContent = data.bio || 'Henüz bir biyografi eklenmemiş.';
+                document.getElementById('gh-repos').textContent = data.public_repos;
+                document.getElementById('gh-followers').textContent = data.followers;
+                document.getElementById('gh-following').textContent = data.following;
+                document.getElementById('gh-profile-link').href = data.html_url;
+            })
+            .catch(() => {
+                document.getElementById('gh-name').textContent = 'Profil Yüklenemedi';
+                document.getElementById('gh-bio').textContent = 'Kullanıcı adını kontrol edin veya internet bağlantınızı doğrulayın.';
+            });
+    </script>
+
+</body>
+</html>

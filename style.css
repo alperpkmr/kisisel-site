@@ -1,0 +1,638 @@
+/* Renk Değişkenleri (Açık ve Koyu Tema İçin) */
+:root {
+    --bg: #ffffff;
+    --bg-pattern: #f6f6f6;
+    --dot: #d4d4d4;
+    --text: #1a1a1a;
+    --text-muted: #555555;
+    --border: #e0e0e0;
+    --card-bg: #ffffff;
+    --nav-bg: rgba(255, 255, 255, 0.92);
+    --btn-bg: #111111;
+    --btn-text: #ffffff;
+    --tag-bg: #efefef;
+}
+
+body.dark {
+    --bg: #0f0f0f;
+    --bg-pattern: #151515;
+    --dot: #2a2a2a;
+    --text: #f2f2f2;
+    --text-muted: #a3a3a3;
+    --border: #2a2a2a;
+    --card-bg: #181818;
+    --nav-bg: rgba(15, 15, 15, 0.92);
+    --btn-bg: #f2f2f2;
+    --btn-text: #111111;
+    --tag-bg: #242424;
+}
+
+/* Temel Ayarlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) contrast(1.05);
+    transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+/* Fotoğrafların üzerine gelince yumuşakça renklenir */
+.hero-image:hover img,
+.about-image:hover img,
+.card:hover img {
+    filter: grayscale(0%);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Kaydırma İlerleme Çubuğu */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background-color: var(--text);
+    z-index: 1100;
+}
+
+/* Arka Plan Desenleri */
+.pattern-bg {
+    background-color: var(--bg-pattern);
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.pattern-dark {
+    background-color: #111111;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.03),
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 12px
+    );
+}
+
+/* Sabit Üst Menü */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--nav-bg);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--text-muted);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text);
+    border-bottom-color: var(--text);
+}
+
+.theme-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.theme-btn:hover {
+    border-color: var(--text);
+    transform: rotate(180deg);
+}
+
+/* Giriş Bölümü (Hero) */
+.hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 140px 24px 90px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+    min-height: 92vh;
+}
+
+.badge {
+    font-family: 'JetBrains Mono', monospace;
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 3.4rem;
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    margin-bottom: 20px;
+}
+
+.hero-text {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--btn-bg);
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text);
+    border: 1px solid var(--text);
+}
+
+.btn-secondary:hover {
+    background-color: var(--tag-bg);
+}
+
+.hero-image {
+    height: 440px;
+    border: 1px solid var(--border);
+    padding: 10px;
+    background-color: var(--card-bg);
+    overflow: hidden;
+}
+
+/* Genel Bölümler */
+.section {
+    padding: 100px 0;
+    border-top: 1px solid var(--border);
+}
+
+.section-header {
+    margin-bottom: 48px;
+}
+
+.section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.section-tag.light {
+    color: #999999;
+}
+
+.section h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+/* Hakkımda */
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.about-image {
+    height: 360px;
+    border: 1px solid var(--border);
+    padding: 8px;
+    background-color: var(--card-bg);
+    overflow: hidden;
+}
+
+.about-text p {
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    font-size: 1.05rem;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.stat-item strong {
+    display: block;
+    font-size: 1.02rem;
+}
+
+.stat-item span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Odak Kartları */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.card {
+    border: 1px solid var(--border);
+    background-color: var(--card-bg);
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--text-muted);
+}
+
+.card:hover img {
+    transform: scale(1.04);
+}
+
+.card-img {
+    height: 210px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-body h3 {
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+/* Projeler Listesi */
+.projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.project-row {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.project-row:hover {
+    border-color: var(--text);
+    transform: translateX(4px);
+}
+
+.project-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+}
+
+.project-info p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    background-color: var(--tag-bg);
+    color: var(--text);
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+}
+
+.project-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.project-link:hover {
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    border-color: var(--btn-bg);
+}
+
+/* Alt Kısım / İletişim */
+.footer {
+    color: #ffffff;
+    padding: 100px 0 40px;
+}
+
+.footer h2 {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.footer-desc {
+    color: #bbbbbb;
+    max-width: 520px;
+    margin-bottom: 32px;
+    font-size: 1.05rem;
+}
+
+.contact-links {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 80px;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #ffffff;
+    color: #111111;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 4px;
+    border: 1px solid #ffffff;
+    transition: background-color 0.2s;
+}
+
+.contact-btn:hover {
+    background-color: #dcdcdc;
+}
+
+.contact-btn.outline {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #666666;
+}
+
+.contact-btn.outline:hover {
+    border-color: #ffffff;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2e2e2e;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #888888;
+    font-size: 0.9rem;
+}
+
+.back-to-top {
+    color: #cccccc;
+    text-decoration: none;
+}
+
+.back-to-top:hover {
+    color: #ffffff;
+}
+
+/* Mobil Uyum */
+@media (max-width: 850px) {
+    .hero,
+    .about-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero {
+        padding-top: 120px;
+    }
+
+    .hero h1 {
+        font-size: 2.4rem;
+    }
+
+    .nav-links {
+        display: none; /* Küçük ekranda taşmayı önler */
+    }
+}
+/* GitHub Sosyal Profil Kartı */
+.gh-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    max-width: 780px;
+    transition: border-color 0.2s;
+}
+
+.gh-card:hover {
+    border-color: var(--text);
+}
+
+.gh-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: filter 0.35s ease;
+}
+
+.gh-card:hover .gh-avatar {
+    filter: grayscale(0%);
+}
+
+.gh-info {
+    flex: 1;
+    width: 100%;
+}
+
+.gh-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.gh-top h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.gh-user {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.gh-bio {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    margin-bottom: 22px;
+}
+
+.gh-stats {
+    display: flex;
+    gap: 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.gh-stat strong {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.gh-stat span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 650px) {
+    .gh-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 28px 20px;
+    }
+
+    .gh-top {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .gh-stats {
+        justify-content: center;
+    }
+}
